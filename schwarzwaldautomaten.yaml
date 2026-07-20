@@ -1,10 +1,39 @@
-yamlname: Java Compile Verification
+name: Java Compile Verification
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+
+env:
+  AUTOMATEN_KONFIGURATION: |
+    name: "Schwarzwald-Warenautomat"
+    faecher:
+      - fach_nr: 1
+        produkt: "Wasser"
+        preis: 2.00
+      - fach_nr: 2
+        produkt: "Fanta"
+        preis: 2.75
+      - fach_nr: 3
+        produkt: "Cola"
+        preis: 3.30
+      - fach_nr: 4
+        produkt: "Chips"
+        preis: 4.00
+      - fach_nr: 5
+        produkt: "Schokolade"
+        preis: 5.00
+  VALIDIERUNGS_REGELN: |
+    eingabe_typ: "Integer"
+    bereich: "1-5"
+    fehler_meldungen:
+      ungueltiges_zeichen: "Ungültiges Zeichen! Bitte Zahl eingeben."
+      ungueltiger_betrag: "Ungültiger Betrag!"
+  BENUTZER_INTERAKTION: |
+    anzeige_format: "=== Fach {fach_nr} - {produkt} {preis} Euro ==="
+    eingabe_aufforderung: "Bitte Produkt auswählen (1-5): "
 
 jobs:
   compile:
@@ -21,4 +50,10 @@ jobs:
         distribution: 'temurin'
 
     - name: Compile Java File
-      run: javac SchwarzwaldAutomaten.java
+      run: |
+        if [ -f SchwarzwaldAutomaten.java ]; then
+          javac SchwarzwaldAutomaten.java
+        else
+          echo "Fehler: SchwarzwaldAutomaten.java nicht gefunden!"
+          exit 1
+        fi
