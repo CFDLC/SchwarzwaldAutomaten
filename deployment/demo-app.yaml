@@ -9,8 +9,8 @@ spec:
     server: https://kubernetes.default.svc
   source:
     path: deployment/manifests/if-demo # Change the path if your chart is somewhere else in the Repo
-    repoURL: https://github.com/BiankaS99/argocd-test.git # Change to your own Repo
-    targetRevision: main # Change to your own branch name where you pushed the chart
+    repoURL: https://github.com/CFDLC/SchwarzwaldAutomaten # Change to your own Repo
+    targetRevision: add-yaml # Change to your own branch name where you pushed the chart
     helm:
       releaseName: if-demo
   sources: []
